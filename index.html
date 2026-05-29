@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRISM Beauty Tools - Professional Nail & Beauty Supplies</title>
+    <link rel="icon" type="image/png" href="PRISM-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #666;
+            --accent: #c88a6b;
+            --accent-hover: #a66d4f;
+            --bg: #ffffff;
+            --bg-alt: #f8f9fa;
+            --border: #e5e7eb;
+            --text: #111827;
+            --text-light: #6b7280;
+            --radius: 8px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.08);
+            --max-width: 1200px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ===== Navigation ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--secondary);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .lang-switch:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 160px 24px 100px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        .hero-content h1 .highlight {
+            color: var(--accent);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 480px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(200, 138, 107, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: #fff;
+            padding: 20px 28px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .badge-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .badge-icon svg {
+            width: 24px;
+            height: 24px;
+            color: #fff;
+        }
+
+        .badge-text strong {
+            display: block;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .badge-text span {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* ===== Section Common ===== */
+        .section {
+            padding: 100px 24px;
+        }
+
+        .section-alt {
+            background: var(--bg-alt);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 64px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            font-size: 17px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        /* ===== Features ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 36px 28px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--bg-alt);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent);
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ===== Products ===== */
+        .product-filters {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--secondary);
+            background: #fff;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            height: 260px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 6px 14px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 100px;
+        }
+
+        .product-info {
+            padding: 24px;
+        }
+
+        .product-info h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .product-info p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .product-inquiry {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .product-inquiry svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover .product-inquiry svg {
+            transform: translateX(4px);
+        }
+
+        /* ===== About ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+        }
+
+        .about-images img {
+            border-radius: 16px;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .about-images .img-secondary {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 60%;
+            height: 220px;
+            border: 6px solid #fff;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-content h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+        }
+
+        .about-content > p {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .stat-item span {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* ===== Inquiry / Contact ===== */
+        .inquiry-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .inquiry-info {
+            padding: 60px;
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .inquiry-info h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .inquiry-info > p {
+            font-size: 16px;
+            opacity: 0.8;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .contact-item svg {
+            width: 22px;
+            height: 22px;
+            opacity: 0.9;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .contact-item div strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-item div span {
+            font-size: 14px;
+            opacity: 0.75;
+        }
+
+        .inquiry-form {
+            padding: 60px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text);
+            background: #fff;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(200, 138, 107, 0.08);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(200, 138, 107, 0.25);
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .form-success svg {
+            width: 64px;
+            height: 64px;
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+
+        .form-success h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .form-success p {
+            color: var(--text-light);
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: var(--primary);
+            color: #fff;
+            padding: 60px 24px 30px;
+        }
+
+        .footer-grid {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand .logo {
+            color: #fff;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            opacity: 0.7;
+            line-height: 1.7;
+            max-width: 300px;
+        }
+
+        .footer-links h4 {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            font-size: 14px;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            opacity: 0.5;
+        }
+
+        /* ===== Mobile Menu ===== */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 72px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(12px);
+            z-index: 999;
+            padding: 40px 24px;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 48px;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .about-grid,
+            .inquiry-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .about-images .img-secondary {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .features-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .inquiry-info,
+            .inquiry-form {
+                padding: 36px 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+
+        /* ===== Animations ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">PRISM</a>
+            <div class="nav-links">
+                <a href="#home" data-i18n="nav_home">首页</a>
+                <a href="#products" data-i18n="nav_products">产品</a>
+                <a href="#about" data-i18n="nav_about">关于我们</a>
+                <a href="#inquiry" data-i18n="nav_inquiry">询盘</a>
+                <button class="lang-switch" id="langSwitch">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span id="langLabel">EN</span>
+                </button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" data-i18n="nav_home">首页</a>
+        <a href="#products" data-i18n="nav_products">产品</a>
+        <a href="#about" data-i18n="nav_about">关于我们</a>
+        <a href="#inquiry" data-i18n="nav_inquiry">询盘</a>
+        <button class="lang-switch" id="langSwitchMobile" style="margin-top: 12px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="langLabelMobile">EN</span>
+        </button>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 data-i18n="hero_title">点亮指尖，<span class="highlight">绽放光彩</span></h1>
+            <p data-i18n="hero_desc">PRISM 专注于美甲工具与美妆耗材的研发与出口，为全球美甲沙龙、美容连锁店及品牌商提供一站式采购方案。从甲油胶到光疗设备，每一件产品都经过严苛品控。</p>
+            <div class="btn-group">
+                <a href="#products" class="btn btn-primary" data-i18n="hero_cta_primary">浏览产品</a>
+                <a href="#inquiry" class="btn btn-outline" data-i18n="hero_cta_secondary">立即询盘</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&h=600&fit=crop" alt="Nail Art">
+            <div class="hero-badge">
+                <div class="badge-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <div class="badge-text">
+                    <strong>50+</strong>
+                    <span data-i18n="badge_text">出口国家</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="features_title">为什么选择我们</h2>
+                <p data-i18n="features_desc">深耕美甲美妆行业多年，我们懂产品、懂市场、懂客户，为全球买家提供真正有价值的供应链服务</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 data-i18n="feat_1_title">美妆级品控</h3>
+                    <p data-i18n="feat_1_desc">全线产品通过SGS、MSDS及欧盟化妆品级安全认证，甲油胶无甲醛无DBP，设备通过CE/FCC认证</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    </div>
+                    <h3 data-i18n="feat_2_title">柔性供应链</h3>
+                    <p data-i18n="feat_2_desc">小批量起订支持新品牌试水，大批量订单享受阶梯价格，海外仓备货模式缩短交付周期至3-5天</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    </div>
+                    <h3 data-i18n="feat_3_title">色彩定制</h3>
+                    <p data-i18n="feat_3_desc">支持甲油胶色号定制、包材贴牌、美甲贴纸图案设计，专业配色师团队协助打造品牌专属系列</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h3 data-i18n="feat_4_title">快速响应</h3>
+                    <p data-i18n="feat_4_desc">询盘12小时内回复，常规样品3-5天发出，现货订单48小时内发货，定制化订单交期15-20天</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="products_title">产品展示</h2>
+                <p data-i18n="products_desc">精选美甲设备、耗材与美妆工具，覆盖沙龙开店与个人DIY全场景需求</p>
+            </div>
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all" data-i18n="filter_all">全部</button>
+                <button class="filter-btn" data-filter="equipment" data-i18n="filter_electronics">美甲设备</button>
+                <button class="filter-btn" data-filter="consumables" data-i18n="filter_hardware">美甲耗材</button>
+                <button class="filter-btn" data-filter="beauty" data-i18n="filter_home">美妆工具</button>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <div class="product-card" data-category="equipment">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=600&h=400&fit=crop" alt="UV Lamp">
+                        <span class="product-tag" data-i18n="tag_hot">热销</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 data-i18n="prod_1_name">48W UV-LED 美甲光疗灯</h3>
+                        <p data-i18n="prod_1_desc">双光源技术，30秒快干，智能感应开关，不伤手不黑手，适配所有胶类</p>
+                        <div class="product-meta">
+                            <span class="product-price">$18.50</span>
+                            <span class="product-inquiry">
+                                <span data-i18n="inquiry_now">询盘</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="consumables">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=400&fit=crop" alt="Gel Polish">
+                    </div>
+                    <div class="product-info">
+                        <h3 data-i18n="prod_2_name">12色甲油胶套装</h3>
+                        <p data-i18n="prod_2_desc">含底胶+封层+10色流行色，植物树脂配方，无刺激气味，光泽持久28天</p>
+                        <div class="product-meta">
+                            <span class="product-price">$32.00</span>
+                            <span class="product-inquiry">
+                                <span data-i18n="inquiry_now">询盘</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="beauty">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=400&fit=crop" alt="Brush Set">
+                        <span class="product-tag" data-i18n="tag_new">新品</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 data-i18n="prod_3_name">15支专业化妆刷套装</h3>
+                        <p data-i18n="prod_3_desc">仿生纤维毛，柔软不扎脸，实木烤漆手柄，含收纳包，适合化妆师与日常</p>
+                        <div class="product-meta">
+                            <span class="product-price">$24.90</span>
+                            <span class="product-inquiry">
+                                <span data-i18n="inquiry_now">询盘</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="equipment">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=400&fit=crop" alt="Drill">
+                    </div>
+                    <div class="product-info">
+                        <h3 data-i18n="prod_4_name">35000转电动美甲打磨机</h3>
+                        <p data-i18n="prod_4_desc">低噪音电机，正反转可调，6款磨头适配，卸甲/修型/去死皮一机搞定</p>
+                        <div class="product-meta">
+                            <span class="product-price">$42.00</span>
+                            <span class="product-inquiry">
+                                <span data-i18n="inquiry_now">询盘</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="consumables">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&h=400&fit=crop" alt="Nail Art">
+                        <span class="product-tag" data-i18n="tag_hot">热销</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 data-i18n="prod_5_name">美甲饰品大礼包</h3>
+                        <p data-i18n="prod_5_desc">5000颗幻彩水钻+36张转印贴纸+10卷金银线，一盒满足所有美甲装饰需求</p>
+                        <div class="product-meta">
+                            <span class="product-price">$15.80</span>
+                            <span class="product-inquiry">
+                                <span data-i18n="inquiry_now">询盘</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="beauty">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=600&h=400&fit=crop" alt="Tools">
+                    </div>
+                    <div class="product-info">
+                        <h3 data-i18n="prod_6_name">不锈钢专业死皮剪套装</h3>
+                        <p data-i18n="prod_6_desc">医用级不锈钢，4件套含死皮剪/钢推/角质叉/镊子，精准刃口，经久耐用</p>
+                        <div class="product-meta">
+                            <span class="product-price">$12.50</span>
+                            <span class="product-inquiry">
+                                <span data-i18n="inquiry_now">询盘</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section-alt" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=400&fit=crop" alt="Salon">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=400&fit=crop" alt="Manicure" class="img-secondary">
+                </div>
+                <div class="about-content">
+                    <h2 data-i18n="about_title">关于 PRISM</h2>
+                    <p data-i18n="about_desc">自2012年创立以来，PRISM 始终专注于美甲与美妆工具领域。我们拥有自己的甲油胶配方实验室和自动化灌装生产线，产品涵盖美甲设备、功能胶、色胶、饰品及美妆工具，服务全球超过60个国家的美甲沙龙、美容学校和电商卖家。</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <strong>12+</strong>
+                            <span data-i18n="stat_years">年行业经验</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>800+</strong>
+                            <span data-i18n="stat_clients">全球客户</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>300+</strong>
+                            <span data-i18n="stat_products">产品型号</span>
+                        </div>
+                    </div>
+                    <a href="#inquiry" class="btn btn-primary" data-i18n="about_cta">联系我们</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inquiry -->
+    <section class="section" id="inquiry">
+        <div class="container">
+            <div class="inquiry-wrapper">
+                <div class="inquiry-info">
+                    <h2 data-i18n="inquiry_title">发送询盘</h2>
+                    <p data-i18n="inquiry_desc">告诉我们您的需求，我们的专业团队会在24小时内与您取得联系，为您提供详细的报价和解决方案。</p>
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <div>
+                                <strong>Email</strong>
+                                <span>liyouqian173@gmail.com</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <div>
+                                <strong data-i18n="contact_phone">电话</strong>
+                                <span>18611375584</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <div>
+                                <strong data-i18n="contact_address">地址</strong>
+                                <span>北京市海淀区学院南路15号院6号</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <div>
+                                <strong data-i18n="contact_hours">工作时间</strong>
+                                <span>周一至周五 9:00 - 18:00 (GMT+8)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="inquiry-form" id="inquiryFormWrapper">
+                    <form id="inquiryForm" action="https://formspree.io/f/xdajbvbd" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name" data-i18n="form_name">姓名 *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" data-i18n="form_email">邮箱 *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="company" data-i18n="form_company">公司名称</label>
+                                <input type="text" id="company" name="company">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone" data-i18n="form_phone">电话</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="product" data-i18n="form_product">感兴趣的产品</label>
+                            <select id="product" name="product">
+                                <option value="" data-i18n="form_select">请选择产品</option>
+                                <option value="48W UV-LED 美甲光疗灯">48W UV-LED 美甲光疗灯</option>
+                                <option value="12色甲油胶套装">12色甲油胶套装</option>
+                                <option value="15支专业化妆刷套装">15支专业化妆刷套装</option>
+                                <option value="35000转电动美甲打磨机">35000转电动美甲打磨机</option>
+                                <option value="美甲饰品大礼包">美甲饰品大礼包</option>
+                                <option value="不锈钢专业死皮剪套装">不锈钢专业死皮剪套装</option>
+                                <option value="其他" data-i18n="form_other">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity" data-i18n="form_quantity">预计采购数量</label>
+                            <input type="text" id="quantity" name="quantity" data-i18n-placeholder="form_quantity_placeholder" placeholder="例如：1000套">
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="form_message">详细需求 *</label>
+                            <textarea id="message" name="message" required data-i18n-placeholder="form_message_placeholder" placeholder="请描述您的具体需求，包括规格、用途、目标市场等..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" data-i18n="form_submit">提交询盘</button>
+                    </form>
+                    <div class="form-success" id="formSuccess">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <h3 data-i18n="success_title">提交成功！</h3>
+                        <p data-i18n="success_desc">感谢您的询盘，我们的团队将在24小时内与您联系。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">PRISM</a>
+                <p data-i18n="footer_desc">专注美甲与美妆工具的出口贸易，为全球客户提供高品质、高性价比的产品与一站式采购服务。</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_quick">快速链接</h4>
+                <ul>
+                    <li><a href="#home" data-i18n="nav_home">首页</a></li>
+                    <li><a href="#products" data-i18n="nav_products">产品</a></li>
+                    <li><a href="#about" data-i18n="nav_about">关于我们</a></li>
+                    <li><a href="#inquiry" data-i18n="nav_inquiry">询盘</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_products">产品系列</h4>
+                <ul>
+                    <li><a href="#products" data-i18n="filter_electronics">美甲设备</a></li>
+                    <li><a href="#products" data-i18n="filter_hardware">美甲耗材</a></li>
+                    <li><a href="#products" data-i18n="filter_home">美妆工具</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_support">支持</h4>
+                <ul>
+                    <li><a href="#" data-i18n="footer_privacy">隐私政策</a></li>
+                    <li><a href="#" data-i18n="footer_terms">服务条款</a></li>
+                    <li><a href="#" data-i18n="footer_faq">常见问题</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer_copy">&copy; 2024 PRISM Beauty Tools. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== i18n Data =====
+        const i18n = {
+            zh: {
+                nav_home: '首页',
+                nav_products: '产品',
+                nav_about: '关于我们',
+                nav_inquiry: '询盘',
+                hero_title: '点亮指尖，<span class="highlight">绽放光彩</span>',
+                hero_desc: 'PRISM 专注于美甲工具与美妆耗材的研发与出口，为全球美甲沙龙、美容连锁店及品牌商提供一站式采购方案。从甲油胶到光疗设备，每一件产品都经过严苛品控。',
+                hero_cta_primary: '浏览产品',
+                hero_cta_secondary: '立即询盘',
+                badge_text: '出口国家',
+                features_title: '为什么选择我们',
+                features_desc: '深耕美甲美妆行业多年，我们懂产品、懂市场、懂客户，为全球买家提供真正有价值的供应链服务',
+                feat_1_title: '美妆级品控',
+                feat_1_desc: '全线产品通过SGS、MSDS及欧盟化妆品级安全认证，甲油胶无甲醛无DBP，设备通过CE/FCC认证',
+                feat_2_title: '柔性供应链',
+                feat_2_desc: '小批量起订支持新品牌试水，大批量订单享受阶梯价格，海外仓备货模式缩短交付周期至3-5天',
+                feat_3_title: '色彩定制',
+                feat_3_desc: '支持甲油胶色号定制、包材贴牌、美甲贴纸图案设计，专业配色师团队协助打造品牌专属系列',
+                feat_4_title: '快速响应',
+                feat_4_desc: '询盘12小时内回复，常规样品3-5天发出，现货订单48小时内发货，定制化订单交期15-20天',
+                products_title: '产品展示',
+                products_desc: '精选美甲设备、耗材与美妆工具，覆盖沙龙开店与个人DIY全场景需求',
+                filter_all: '全部',
+                filter_electronics: '美甲设备',
+                filter_hardware: '美甲耗材',
+                filter_home: '美妆工具',
+                tag_hot: '热销',
+                tag_new: '新品',
+                prod_1_name: '48W UV-LED 美甲光疗灯',
+                prod_1_desc: '双光源技术，30秒快干，智能感应开关，不伤手不黑手，适配所有胶类',
+                prod_2_name: '12色甲油胶套装',
+                prod_2_desc: '含底胶+封层+10色流行色，植物树脂配方，无刺激气味，光泽持久28天',
+                prod_3_name: '15支专业化妆刷套装',
+                prod_3_desc: '仿生纤维毛，柔软不扎脸，实木烤漆手柄，含收纳包，适合化妆师与日常',
+                prod_4_name: '35000转电动美甲打磨机',
+                prod_4_desc: '低噪音电机，正反转可调，6款磨头适配，卸甲/修型/去死皮一机搞定',
+                prod_5_name: '美甲饰品大礼包',
+                prod_5_desc: '5000颗幻彩水钻+36张转印贴纸+10卷金银线，一盒满足所有美甲装饰需求',
+                prod_6_name: '不锈钢专业死皮剪套装',
+                prod_6_desc: '医用级不锈钢，4件套含死皮剪/钢推/角质叉/镊子，精准刃口，经久耐用',
+                inquiry_now: '询盘',
+                about_title: '关于 PRISM',
+                about_desc: '自2012年创立以来，PRISM 始终专注于美甲与美妆工具领域。我们拥有自己的甲油胶配方实验室和自动化灌装生产线，产品涵盖美甲设备、功能胶、色胶、饰品及美妆工具，服务全球超过60个国家的美甲沙龙、美容学校和电商卖家。',
+                stat_years: '年行业经验',
+                stat_clients: '全球客户',
+                stat_products: '产品型号',
+                about_cta: '联系我们',
+                inquiry_title: '发送询盘',
+                inquiry_desc: '告诉我们您的需求，我们的专业团队会在24小时内与您取得联系，为您提供详细的报价和解决方案。',
+                contact_phone: '电话',
+                contact_address: '地址',
+                contact_hours: '工作时间',
+                form_name: '姓名 *',
+                form_email: '邮箱 *',
+                form_company: '公司名称',
+                form_phone: '电话',
+                form_product: '感兴趣的产品',
+                form_select: '请选择产品',
+                form_other: '其他',
+                form_quantity: '预计采购数量',
+                form_quantity_placeholder: '例如：1000套',
+                form_message: '详细需求 *',
+                form_message_placeholder: '请描述您的具体需求，包括规格、用途、目标市场等...',
+                form_submit: '提交询盘',
+                success_title: '提交成功！',
+                success_desc: '感谢您的询盘，我们的团队将在24小时内与您联系。',
+                footer_desc: '专注美甲与美妆工具的出口贸易，为全球客户提供高品质、高性价比的产品与一站式采购服务。',
+                footer_quick: '快速链接',
+                footer_products: '产品系列',
+                footer_support: '支持',
+                footer_privacy: '隐私政策',
+                footer_terms: '服务条款',
+                footer_faq: '常见问题',
+                footer_copy: '&copy; 2024 PRISM Beauty Tools. All rights reserved.'
+            },
+            en: {
+                nav_home: 'Home',
+                nav_products: 'Products',
+                nav_about: 'About',
+                nav_inquiry: 'Inquiry',
+                hero_title: 'Light Up Your Nails, <span class="highlight">Shine Bright</span>',
+                hero_desc: 'PRISM specializes in R&D and export of nail tools and beauty supplies. We provide one-stop procurement for salons, beauty chains, and brands worldwide. From gel polish to UV lamps, every product is strictly quality-controlled.',
+                hero_cta_primary: 'Browse Products',
+                hero_cta_secondary: 'Get a Quote',
+                badge_text: 'Export Countries',
+                features_title: 'Why Choose Us',
+                features_desc: 'Years of expertise in nail & beauty industry. We understand products, markets, and customers, delivering real supply-chain value to global buyers.',
+                feat_1_title: 'Beauty-Grade QC',
+                feat_1_desc: 'SGS, MSDS, and EU cosmetic safety certified. Gel polish free from formaldehyde and DBP. Devices CE/FCC certified.',
+                feat_2_title: 'Flexible Supply Chain',
+                feat_2_desc: 'Low MOQ for new brand testing, volume pricing for bulk orders, overseas warehouse stock for 3-5 day delivery.',
+                feat_3_title: 'Color Customization',
+                feat_3_desc: 'Custom gel polish shades, private-label packaging, nail sticker design. Professional colorists help build your exclusive line.',
+                feat_4_title: 'Fast Response',
+                feat_4_desc: 'Inquiry reply within 12h, samples shipped in 3-5 days, in-stock orders dispatched within 48h, custom orders in 15-20 days.',
+                products_title: 'Our Products',
+                products_desc: 'Curated nail equipment, consumables, and beauty tools covering full scenarios from salon setup to personal DIY.',
+                filter_all: 'All',
+                filter_electronics: 'Nail Equipment',
+                filter_hardware: 'Consumables',
+                filter_home: 'Beauty Tools',
+                tag_hot: 'Hot',
+                tag_new: 'New',
+                prod_1_name: '48W UV-LED Nail Lamp',
+                prod_1_desc: 'Dual-light source, 30s fast cure, auto sensor, hand-friendly design, compatible with all gel types.',
+                prod_2_name: '12-Color Gel Polish Set',
+                prod_2_desc: 'Base + top coat + 10 trendy colors. Plant resin formula, low odor, glossy finish lasts 28 days.',
+                prod_3_name: '15pcs Pro Makeup Brush Set',
+                prod_3_desc: 'Synthetic fiber bristles, soft and skin-friendly, wood handles with lacquer finish, includes travel pouch.',
+                prod_4_name: '35,000 RPM Electric Nail Drill',
+                prod_4_desc: 'Low-noise motor, forward/reverse switch, 6 bits included. Remove gel, shape nails, and care cuticles in one.',
+                prod_5_name: 'Nail Art Decoration Kit',
+                prod_5_desc: '5,000 rhinestones + 36 transfer stickers + 10 rolls of metallic striping tape. One box for all nail art needs.',
+                prod_6_name: 'Stainless Steel Cuticle Set',
+                prod_6_desc: 'Medical-grade stainless steel, 4-piece set with nipper, pusher, fork, and tweezer. Precision edges, durable.',
+                inquiry_now: 'Inquiry',
+                about_title: 'About PRISM',
+                about_desc: 'Since 2012, PRISM has been dedicated to nail and beauty tools. We own a gel polish formulation lab and automated filling lines, offering nail equipment, base/top coats, color gels, accessories, and beauty tools to clients in over 60 countries.',
+                stat_years: 'Years Experience',
+                stat_clients: 'Global Clients',
+                stat_products: 'Product Models',
+                about_cta: 'Contact Us',
+                inquiry_title: 'Send Inquiry',
+                inquiry_desc: 'Tell us your requirements and our team will get back to you within 24 hours with a detailed quotation and solution.',
+                contact_phone: 'Phone',
+                contact_address: 'Address',
+                contact_hours: 'Working Hours',
+                form_name: 'Name *',
+                form_email: 'Email *',
+                form_company: 'Company',
+                form_phone: 'Phone',
+                form_product: 'Product of Interest',
+                form_select: 'Select a product',
+                form_other: 'Other',
+                form_quantity: 'Estimated Quantity',
+                form_quantity_placeholder: 'e.g. 1000 sets',
+                form_message: 'Details *',
+                form_message_placeholder: 'Please describe your requirements, including specifications, usage, target market, etc.',
+                form_submit: 'Submit Inquiry',
+                success_title: 'Submitted!',
+                success_desc: 'Thank you for your inquiry. Our team will contact you within 24 hours.',
+                footer_desc: 'Focused on export of nail and beauty tools, providing global customers with high-quality, cost-effective products and one-stop procurement services.',
+                footer_quick: 'Quick Links',
+                footer_products: 'Products',
+                footer_support: 'Support',
+                footer_privacy: 'Privacy Policy',
+                footer_terms: 'Terms of Service',
+                footer_faq: 'FAQ',
+                footer_copy: '&copy; 2024 PRISM Beauty Tools. All rights reserved.'
+            }
+        };
+
+        let currentLang = 'zh';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) {
+                    el.innerHTML = i18n[lang][key];
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (i18n[lang][key]) {
+                    el.placeholder = i18n[lang][key];
+                }
+            });
+            document.getElementById('langLabel').textContent = lang === 'zh' ? 'EN' : '中';
+            document.getElementById('langLabelMobile').textContent = lang === 'zh' ? 'EN' : '中';
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        }
+
+        document.getElementById('langSwitch').addEventListener('click', () => setLanguage(currentLang === 'zh' ? 'en' : 'zh'));
+        document.getElementById('langSwitchMobile').addEventListener('click', () => setLanguage(currentLang === 'zh' ? 'en' : 'zh'));
+
+        // ===== Navbar Scroll =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // ===== Mobile Menu =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('active'));
+        });
+
+        // ===== Product Filters =====
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                productCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeInUp 0.5s ease forwards';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ===== Product Card Click -> Scroll to Inquiry =====
+        productCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const productName = card.querySelector('h3').textContent;
+                const select = document.getElementById('product');
+                for (let i = 0; i < select.options.length; i++) {
+                    if (select.options[i].value === productName) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+                document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ===== Form Handling =====
+        const inquiryForm = document.getElementById('inquiryForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        inquiryForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = inquiryForm.querySelector('.submit-btn');
+            const originalText = btn.textContent;
+            btn.textContent = currentLang === 'zh' ? '提交中...' : 'Submitting...';
+            btn.disabled = true;
+
+            const formData = new FormData(inquiryForm);
+            fetch(inquiryForm.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            })
+            .then(response => {
+                if (response.ok) {
+                    inquiryForm.reset();
+                    inquiryForm.style.display = 'none';
+                    formSuccess.style.display = 'block';
+                    formSuccess.style.animation = 'fadeInUp 0.5s ease forwards';
+                } else {
+                    throw new Error('Network response was not ok');
+                }
+            })
+            .catch(error => {
+                btn.textContent = currentLang === 'zh' ? '提交失败，请重试' : 'Failed, please retry';
+                btn.disabled = false;
+                console.error('Form submission error:', error);
+            });
+        });
+
+        // ===== Scroll Animations =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.feature-card, .product-card, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
